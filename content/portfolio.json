@@ -1,0 +1,12 @@
+{
+  "profile": "assets/images/profile.jpg",
+  "items": [
+    { "src": "assets/flyers/flyer1.jpg", "title": "Flyer design", "category": "flyers" },
+    { "src": "assets/flyers/flyer2.jpg", "title": "Flyer design", "category": "flyers" },
+    { "src": "assets/flyers/flyer3.jpg", "title": "Flyer design", "category": "flyers" },
+    { "src": "assets/flyers/flyer4.jpg", "title": "Flyer design", "category": "flyers" },
+    { "src": "assets/flyers/flyer5.jpg", "title": "Flyer design", "category": "flyers" },
+    { "src": "assets/flyers/flyer6.jpg", "title": "Flyer design", "category": "flyers" },
+    { "src": "assets/flyers/flyer7.jpg", "title": "Flyer design", "category": "flyers" }
+  ]
+}
