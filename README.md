@@ -9,7 +9,7 @@ Static site (HTML/CSS/JS) plus a private **Studio** for changing pictures and ti
 | Studio (private page) | `studio/` → `https://<your-domain>/studio/` |
 | Backend (Netlify Function) | `netlify/functions/api.mjs` |
 | Storage | Netlify Blobs |
-| Fonts (self-hosted, SIL OFL) | `assets/fonts/` — Fraunces, Manrope, DM Mono |
+| Fonts | `assets/fonts/` — Syne (headings), Hanken Grotesk (body) |
 
 ## Deploy checklist
 
