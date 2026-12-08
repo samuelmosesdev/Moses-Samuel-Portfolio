@@ -1,29 +1,31 @@
-# Moses Samuel Portfolio
+# Moses O. Samuel — Portfolio
 
-A static portfolio website with a private picture manager backed by Netlify Functions and Netlify Blobs.
+Static site (HTML/CSS/JS) plus a private **Studio** for changing pictures and titles without touching code.
 
-## Deploy and enable the manager
+| Piece | Location |
+|---|---|
+| Public site | `index.html`, `style.css`, `script.js` |
+| Default portfolio (used until the first Studio save) | `content/portfolio.json` |
+| Studio (private page) | `studio/` → `https://<your-domain>/studio/` |
+| Backend (Netlify Function) | `netlify/functions/api.mjs` |
+| Storage | Netlify Blobs |
+| Fonts (self-hosted, SIL OFL) | `assets/fonts/` — Fraunces, Manrope, DM Mono |
 
-1. Push this repository to GitHub.
-2. In Netlify, choose **Add new site → Import an existing project** and connect this GitHub repository. Do not deploy by drag-and-drop: Netlify must build from the repository so it can install the function dependency in `package.json`.
-3. In the Netlify site, open **Site configuration → Environment variables** and add `ADMIN_PASSCODE` with a long private passcode. Ensure the variable is available to Functions.
-4. Trigger a new deploy so the function receives the variable.
-5. Open `https://<your-netlify-site>/mos-studio-x7k2/` and sign in. Bookmark the address.
+## Deploy checklist
 
-The manager is not linked from the public site and is marked `noindex`; the passcode is its actual access protection. Use HTTPS and do not share the passcode. Failed sign-ins are rate-limited per IP. The server issues a short-lived, HTTP-only session cookie and stores changes in Netlify Blobs.
+1. Deploy this repository from GitHub through Netlify so it installs `@netlify/blobs` from `package.json`.
+2. Set `ADMIN_PASSCODE` in Netlify site environment variables, with scope including Functions, then redeploy.
+3. Open `/studio/` and sign in. Studio edits go live when saved.
 
-## Use the manager
+## Studio features
 
-- Edit titles and categories; use the arrows to reorder work.
-- Replace images, add multiple new images, or change the profile photo.
-- Remove work and click **Save changes** to publish edits.
-- **Reset to original** deletes saved edits and uses `content/portfolio.json` again.
+- Edit titles, optional subtitles, and categories; add custom categories.
+- Replace, add, remove, and reorder portfolio images.
+- Change the profile photo.
+- Discard unsaved changes or reset to the original portfolio.
+- Stay signed in for 8 hours; failed passcode attempts are rate-limited.
 
-Images are resized in your browser and uploaded to private Netlify Blobs storage. The visitor-facing site loads saved content from `/api/portfolio`, falling back to `content/portfolio.json` if no changes have been saved or the API is unavailable. Changes made in the manager are separate from files committed to GitHub; use **Reset to original** to make committed defaults visible again.
-
-## Change the secret URL
-
-Rename the `mos-studio-x7k2` folder and update its matching path in `netlify.toml`. Commit and push the changes. The manager URL is the renamed folder path. The path is not a substitute for the passcode.
+The public site loads saved content from `/api/portfolio` and falls back to `content/portfolio.json` if no Studio edits exist. Images are resized in the browser and stored as WebP (JPEG fallback) in Netlify Blobs.
 
 ## Local development
 
@@ -33,7 +35,7 @@ npm install
 npx netlify dev
 ```
 
-The manager backend and persistent storage require Netlify Functions/Blobs. Opening the public `index.html` directly still works with the default portfolio JSON.
+The Studio backend and persistent storage require Netlify Functions and Blobs. The public site can use the default portfolio content without Studio.
 
 ## Download
 

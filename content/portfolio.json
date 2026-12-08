@@ -1,12 +1,68 @@
 {
-  "profile": "assets/images/profile.jpg",
+  "profile": "/assets/images/profile.jpg",
   "items": [
-    { "src": "assets/flyers/flyer1.jpg", "title": "Flyer design", "category": "flyers" },
-    { "src": "assets/flyers/flyer2.jpg", "title": "Flyer design", "category": "flyers" },
-    { "src": "assets/flyers/flyer3.jpg", "title": "Flyer design", "category": "flyers" },
-    { "src": "assets/flyers/flyer4.jpg", "title": "Flyer design", "category": "flyers" },
-    { "src": "assets/flyers/flyer5.jpg", "title": "Flyer design", "category": "flyers" },
-    { "src": "assets/flyers/flyer6.jpg", "title": "Flyer design", "category": "flyers" },
-    { "src": "assets/flyers/flyer7.jpg", "title": "Flyer design", "category": "flyers" }
+    {
+      "id": "flyer1",
+      "src": "/assets/flyers/flyer1.jpg",
+      "title": "Health Talk Episode Graphic",
+      "category": "flyers",
+      "w": 641,
+      "h": 639,
+      "sub": "Episode promo for an online health talk"
+    },
+    {
+      "id": "flyer2",
+      "src": "/assets/flyers/flyer2.jpg",
+      "title": "Veterinary Induction Ceremony Flyer",
+      "category": "flyers",
+      "w": 525,
+      "h": 644,
+      "sub": "Invitation for a professional induction ceremony"
+    },
+    {
+      "id": "flyer3",
+      "src": "/assets/flyers/flyer3.jpg",
+      "title": "Gospel Broadcast Graphic",
+      "category": "social",
+      "w": 643,
+      "h": 642,
+      "sub": "Weekly online broadcast announcement"
+    },
+    {
+      "id": "flyer4",
+      "src": "/assets/flyers/flyer4.jpg",
+      "title": "Freshers Orientation Flyer",
+      "category": "flyers",
+      "w": 485,
+      "h": 642,
+      "sub": "Campus event flyer with a bold, youthful look"
+    },
+    {
+      "id": "flyer5",
+      "src": "/assets/flyers/flyer5.jpg",
+      "title": "Charity Drive Awareness Flyer",
+      "category": "flyers",
+      "w": 641,
+      "h": 644,
+      "sub": "Fundraising and awareness campaign"
+    },
+    {
+      "id": "flyer6",
+      "src": "/assets/flyers/flyer6.jpg",
+      "title": "Birthday Celebration Graphic",
+      "category": "social",
+      "w": 528,
+      "h": 635,
+      "sub": "Personalised celebration post"
+    },
+    {
+      "id": "flyer7",
+      "src": "/assets/flyers/flyer7.jpg",
+      "title": "International Women's Day Graphic",
+      "category": "social",
+      "w": 514,
+      "h": 645,
+      "sub": "Tribute design for a community brand"
+    }
   ]
 }

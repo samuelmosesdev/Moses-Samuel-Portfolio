@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07080b">
+<title>Studio | Moses Samuel</title>
+<link rel="icon" href="/assets/images/profile.jpg">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+
+<!-- LOGIN -->
+<main class="login" id="loginView">
+  <form class="panel login-card" id="loginForm" autocomplete="on">
+    <p class="brand">Moses<em>.</em>S <span class="mono">Studio</span></p>
+    <h1>Welcome back</h1>
+    <p class="muted">Enter your passcode to manage the pictures and titles on your portfolio.</p>
+    <label for="passcode">Passcode</label>
+    <div class="pw">
+      <input id="passcode" type="password" autocomplete="current-password" required autofocus>
+      <button type="button" class="eye" id="togglePw" aria-label="Show passcode">Show</button>
+    </div>
+    <button class="btn gold block" type="submit" id="loginBtn">Open studio</button>
+    <p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+    <a class="link back" href="/">← Back to portfolio</a>
+  </form>
+</main>
+
+<!-- STUDIO -->
+<div id="studioView" hidden>
+  <header class="topbar">
+    <p class="brand">Moses<em>.</em>S <span class="mono">Studio</span></p>
+    <div class="top-actions">
+      <a class="link" href="/" target="_blank" rel="noopener">View live site ↗</a>
+      <button class="link" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Your portfolio</h1>
+        <p class="muted" id="summary"></p>
+      </div>
+      <label class="btn gold">+ Add pictures<input type="file" id="addFiles" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden></label>
+    </div>
+
+    <section class="panel profile">
+      <img id="profileImg" class="avatar" alt="Current profile photo">
+      <div class="grow">
+        <h2>Profile photo</h2>
+        <p class="muted">Shown in the menu bar and the hero portrait.</p>
+      </div>
+      <label class="btn">Change photo<input type="file" id="profileFile" accept="image/*" hidden></label>
+    </section>
+
+    <section class="tip">
+      <b>Tip:</b> drag a card by its handle <span class="grip-demo">⋮⋮</span> to reorder, or use the arrows. Titles and subtitles appear when visitors hover a design and in the full-screen viewer. Nothing goes live until you press <b>Save changes</b>.
+    </section>
+
+    <div class="items" id="items"></div>
+    <p class="muted center" id="emptyMsg" hidden>No pictures yet. Use “Add pictures” to get started.</p>
+
+    <section class="panel danger">
+      <div class="grow">
+        <h2>Start over</h2>
+        <p class="muted">Throw away all edits and restore the original portfolio that shipped with the website.</p>
+      </div>
+      <button class="btn warn" id="resetBtn" type="button">Reset to original</button>
+    </section>
+  </main>
+
+  <div class="savebar">
+    <span id="saveStatus" class="status" role="status" aria-live="polite">No changes yet</span>
+    <div class="save-actions">
+      <button class="btn" id="discardBtn" type="button" disabled>Discard</button>
+      <button class="btn gold" id="saveBtn" type="button" disabled>Save changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="/studio/studio.js"></script>
+</body>
+</html>

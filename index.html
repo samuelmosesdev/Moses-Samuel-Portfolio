@@ -1,38 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Moses O. Samuel is a graphic designer specialising in flyers, logos, branding, social media graphics and video editing.">
-  <meta name="theme-color" content="#0a0a0a">
-  <title>Moses O. Samuel | Graphic &amp; Brand Designer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moses O. Samuel | Graphic &amp; Brand Designer</title>
+<meta name="description" content="Moses O. Samuel is a graphic designer specialising in flyers, logos, branding, social media graphics and video editing. View selected work and get in touch.">
+<meta name="theme-color" content="#07080b">
+<meta property="og:title" content="Moses O. Samuel | Graphic &amp; Brand Designer">
+<meta property="og:description" content="Designing visuals that communicate and convert.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/images/profile.jpg">
+<link rel="icon" href="/assets/images/profile.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
-  <header class="navbar" id="navbar">
-    <a class="logo-area" href="#top" aria-label="Moses Samuel home"><img src="assets/images/profile.jpg" alt="" class="profile-pic" id="navAvatar"><span class="logo">MOS</span></a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav><ul class="nav-links" id="navLinks"><li><a href="#top">Home</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-  </header>
-  <main id="top">
-    <section class="hero"><div class="hero-container">
-      <div class="hero-left"><p class="eyebrow">Available for new projects</p><h1>Moses O. Samuel</h1><h2 id="roles">Graphic Designer</h2><p class="hero-lead">Designing visuals that communicate and convert.</p>
-        <div class="hero-buttons"><a href="#portfolio" class="btn-primary">View Portfolio</a><a href="https://wa.me/2347087674669" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#portfolio">Skip to portfolio</a>
+
+<!-- NAV -->
+<header class="navbar" id="navbar">
+  <a class="brand" href="#top" aria-label="Moses Samuel, home">
+    <img src="/assets/images/profile.jpg" alt="" id="navAvatar" width="42" height="42">
+    <span class="brand-text">Moses<em>.</em>S</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top" data-spy="top">Home</a></li>
+      <li><a href="#about" data-spy="about">About</a></li>
+      <li><a href="#portfolio" data-spy="portfolio">Work</a></li>
+      <li><a href="#tools" data-spy="tools">Tools</a></li>
+      <li><a href="#contact" data-spy="contact">Contact</a></li>
+      <li class="nav-cta-li"><a class="btn btn-gold sm" href="https://wa.me/2347087674669" target="_blank" rel="noopener">Hire me</a></li>
+    </ul>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow mono"><span class="pulse"></span> Available for new projects</p>
+      <p class="hero-name">Moses O. Samuel <span class="slash">/</span> <span id="roles" class="role">Graphic Designer</span></p>
+      <h1 class="display">
+        <span class="line"><span>Visuals that</span></span>
+        <span class="line"><span><em>communicate</em></span></span>
+        <span class="line"><span>&amp; convert.</span></span>
+      </h1>
+      <p class="hero-lead">Flyers, logos, brand identities and social graphics, designed with intent and delivered with care.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn btn-gold">View selected work
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://wa.me/2347087674669" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.52.05-1 .24-3.4-.7-2.9-1.15-4.75-4.1-4.9-4.3-.14-.2-1.17-1.55-1.17-2.97 0-1.4.74-2.1 1-2.4.27-.28.58-.35.78-.35h.55c.18 0 .42-.07.65.5.25.6.84 2.05.9 2.2.08.15.12.32.02.5-.1.2-.15.32-.3.5-.15.17-.3.38-.44.5-.15.15-.3.3-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.08.12.08.72-.17 1.4Z"/></svg>
+          WhatsApp
+        </a>
       </div>
-      <div class="about-box"><img src="assets/images/profile.jpg" alt="Portrait of Moses Samuel" class="about-photo" id="aboutPhoto"><h3>About Me</h3><p>I am a creative designer specializing in graphic design, branding, video editing and visual communication. I help businesses and organizations communicate clearly through compelling visual designs.</p></div>
-    </div></section>
-    <section class="portfolio" id="portfolio"><h2 class="section-title">Selected Work</h2><div class="filter-buttons" id="filters" role="group" aria-label="Filter portfolio" hidden></div><div class="portfolio-grid" id="portfolioGrid" aria-busy="true"></div><p class="empty-note" id="emptyNote" hidden>New work is on the way. Check back soon.</p></section>
-    <section class="tools" id="tools"><h2 class="section-title">Tools I Use</h2><div class="tools-grid"><div class="tool-item">Adobe Photoshop</div><div class="tool-item">Corel Draw</div><div class="tool-item">Canva</div><div class="tool-item">CapCut</div><div class="tool-item">Adobe Illustrator</div></div></section>
-    <section class="testimonials"><h2 class="section-title">What Clients Say</h2><div class="testimonial-grid"><figure class="testimonial-item"><blockquote>“Moses created an amazing flyer for our event! Highly professional and creative.”</blockquote><figcaption>Tolulope George</figcaption></figure><figure class="testimonial-item"><blockquote>“The branding work was exceptional. Our products now have a fresh, modern look.”</blockquote><figcaption>Kenneth Nyong</figcaption></figure><figure class="testimonial-item"><blockquote>“I loved how my social media graphics stood out. Moses is a true designer!”</blockquote><figcaption>Sarah Daniel</figcaption></figure></div></section>
-    <section class="contact" id="contact"><h2 class="section-title">Let's Work Together</h2><p>Have a flyer, logo or brand in mind? Tell me about it.</p><div class="hero-buttons center"><a href="mailto:samuelmoseslatest@gmail.com" class="btn-primary"><i class="fa-regular fa-envelope"></i> Email Me</a><a href="https://wa.me/2347087674669" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div><p class="contact-mail">samuelmoseslatest@gmail.com</p></section>
-  </main>
-  <footer class="site-footer">© <span id="year"></span> Moses O. Samuel. All rights reserved.</footer>
-  <div class="image-popup" id="imagePopup" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button class="popup-close" id="closePopup" aria-label="Close">&times;</button><button class="popup-nav prev" id="popupPrev" aria-label="Previous image">‹</button><figure class="popup-figure"><img id="popupImg" alt=""><figcaption id="popupCaption"></figcaption></figure><button class="popup-nav next" id="popupNext" aria-label="Next image">›</button></div>
-  <script src="script.js"></script>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text><textPath href="#circ" startOffset="0">GRAPHIC DESIGN • BRANDING • FLYERS • SOCIAL MEDIA • VIDEO •</textPath></text></svg>
+      </div>
+      <div class="portrait" id="portrait">
+        <img src="/assets/images/profile.jpg" id="portraitImg" alt="Portrait of Moses Samuel" width="560" height="560">
+      </div>
+      <div class="chip c1 mono">Flyers</div>
+      <div class="chip c2 mono">Branding</div>
+      <div class="chip c3 mono">Social</div>
+    </div>
+  </div>
+  <a class="scroll-hint mono" href="#about" aria-label="Scroll down"><span></span>Scroll</a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Flyer Design</span><i>✦</i><span>Logo Design</span><i>✦</i><span>Brand Identity</span><i>✦</i><span>Social Media Graphics</span><i>✦</i><span>Video Editing</span><i>✦</i>
+    <span>Flyer Design</span><i>✦</i><span>Logo Design</span><i>✦</i><span>Brand Identity</span><i>✦</i><span>Social Media Graphics</span><i>✦</i><span>Video Editing</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="label mono">( 01 ) About</p>
+    </div>
+    <div>
+      <p class="about-lead reveal">I am a creative designer specialising in graphic design, branding, video editing and visual communication. I help businesses and organisations <em>communicate clearly</em> through compelling visual design.</p>
+      <div class="pillars">
+        <div class="pillar reveal" style="--d:.05s"><span class="mono">01</span><h3>Flyers &amp; Campaigns</h3><p>Event and promotional designs that stop the scroll and get people to show up.</p></div>
+        <div class="pillar reveal" style="--d:.15s"><span class="mono">02</span><h3>Logos &amp; Branding</h3><p>Distinct identities that look sharp everywhere your brand appears.</p></div>
+        <div class="pillar reveal" style="--d:.25s"><span class="mono">03</span><h3>Social &amp; Video</h3><p>Consistent graphics and clean edits for the platforms your audience lives on.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="work-head">
+    <div>
+      <p class="label mono reveal">( 02 ) Portfolio</p>
+      <h2 class="section-title reveal">Selected <em>work</em></h2>
+    </div>
+    <p class="work-count mono reveal" id="workCount" aria-live="polite"></p>
+  </div>
+
+  <div class="tabs reveal" id="filters" role="group" aria-label="Filter portfolio" hidden>
+    <span class="tabs-ind" id="tabsInd"></span>
+  </div>
+
+  <div class="masonry" id="portfolioGrid" aria-busy="true">
+    <div class="skel-row"><div class="skeleton"></div><div class="skeleton tall"></div><div class="skeleton"></div><div class="skeleton tall"></div></div>
+  </div>
+  <p class="empty-note" id="emptyNote" hidden>New work is on the way. Check back soon.</p>
+  <noscript><p class="empty-note">Please enable JavaScript to view the portfolio.</p></noscript>
+</section>
+
+<!-- TOOLS -->
+<section class="tools" id="tools">
+  <p class="label mono reveal">( 03 ) Toolkit</p>
+  <h2 class="section-title reveal">Tools I <em>use</em></h2>
+  <div class="tools-grid">
+    <div class="tool reveal" style="--d:0s"><span>Ps</span>Adobe Photoshop</div>
+    <div class="tool reveal" style="--d:.06s"><span>Ai</span>Adobe Illustrator</div>
+    <div class="tool reveal" style="--d:.12s"><span>Cd</span>Corel Draw</div>
+    <div class="tool reveal" style="--d:.18s"><span>Cv</span>Canva</div>
+    <div class="tool reveal" style="--d:.24s"><span>Cc</span>CapCut</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="label mono reveal">( 04 ) Kind words</p>
+  <h2 class="section-title reveal">What clients <em>say</em></h2>
+  <div class="testimonial-grid">
+    <figure class="quote reveal" style="--d:0s"><span class="qm" aria-hidden="true">“</span>
+      <blockquote>Moses created an amazing flyer for our event! Highly professional and creative.</blockquote>
+      <figcaption><b>Tolulope George</b></figcaption></figure>
+    <figure class="quote reveal" style="--d:.1s"><span class="qm" aria-hidden="true">“</span>
+      <blockquote>The branding work was exceptional. Our products now have a fresh, modern look.</blockquote>
+      <figcaption><b>Kenneth Nyong</b></figcaption></figure>
+    <figure class="quote reveal" style="--d:.2s"><span class="qm" aria-hidden="true">“</span>
+      <blockquote>I loved how my social media graphics stood out. Moses is a true designer!</blockquote>
+      <figcaption><b>Sarah Daniel</b></figcaption></figure>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="label mono reveal">( 05 ) Contact</p>
+  <h2 class="contact-title reveal">Let’s create something <em>remarkable.</em></h2>
+  <p class="contact-lead reveal">Have a flyer, logo or brand in mind? Tell me about it.</p>
+  <div class="hero-actions center reveal">
+    <a href="mailto:samuelmoseslatest@gmail.com" class="btn btn-gold">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      Email me</a>
+    <a href="https://wa.me/2347087674669" target="_blank" rel="noopener" class="btn btn-ghost">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.52.05-1 .24-3.4-.7-2.9-1.15-4.75-4.1-4.9-4.3-.14-.2-1.17-1.55-1.17-2.97 0-1.4.74-2.1 1-2.4.27-.28.58-.35.78-.35h.55c.18 0 .42-.07.65.5.25.6.84 2.05.9 2.2.08.15.12.32.02.5-.1.2-.15.32-.3.5-.15.17-.3.38-.44.5-.15.15-.3.3-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.08.12.08.72-.17 1.4Z"/></svg>
+      WhatsApp</a>
+  </div>
+  <p class="contact-mail mono reveal">samuelmoseslatest@gmail.com</p>
+</section>
+
+</main>
+
+<footer class="site-footer mono">
+  <span>© <span id="year">2026</span> Moses O. Samuel</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="imagePopup" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-close" id="closePopup" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="lb-nav prev" id="popupPrev" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <figure class="lb-figure">
+    <img id="popupImg" alt="">
+    <figcaption>
+      <span class="lb-cat mono" id="popupCat"></span>
+      <strong id="popupTitle"></strong>
+      <span id="popupSub"></span>
+      <span class="lb-count mono" id="popupCount"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-nav next" id="popupNext" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script src="/script.js"></script>
 </body>
 </html>
