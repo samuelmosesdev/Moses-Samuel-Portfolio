@@ -15,6 +15,12 @@ function reply(status, payload, headers = {}) {
   });
 }
 
+function cookieFlags(req) {
+  // Only mark the cookie Secure on HTTPS; browsers drop Secure cookies sent over plain HTTP.
+  const proto = req.headers.get("x-forwarded-proto") || new URL(req.url).protocol.replace(":", "");
+  return `HttpOnly; ${proto === "https" ? "Secure; " : ""}SameSite=Strict; Path=/api`;
+}
+
 function secret() {
   return process.env.ADMIN_PASSCODE || "";
 }
@@ -72,7 +78,7 @@ async function login(req, context) {
     return reply(401, { error: "That passcode is not correct." });
   }
   await store().delete(key).catch(() => {});
-  return reply(200, { ok: true }, { "Set-Cookie": `${COOKIE}=${createSession()}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=${SESSION_SECONDS}` });
+  return reply(200, { ok: true }, { "Set-Cookie": `${COOKIE}=${createSession()}; ${cookieFlags(req)}; Max-Age=${SESSION_SECONDS}` });
 }
 
 export default async function handler(req, context) {
@@ -98,7 +104,7 @@ export default async function handler(req, context) {
 
     if (!validSession(req)) return reply(401, { error: "Please log in again to continue." });
     if (endpoint === "logout" && method === "POST") {
-      return reply(200, { ok: true }, { "Set-Cookie": `${COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=0` });
+      return reply(200, { ok: true }, { "Set-Cookie": `${COOKIE}=; ${cookieFlags(req)}; Max-Age=0` });
     }
     if (endpoint === "image" && method === "POST") {
       const body = await parseBody(req);
