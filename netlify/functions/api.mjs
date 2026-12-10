@@ -100,11 +100,11 @@ export function createHandler({ getStore: store, getSecret }) {
   };
 
   async function login(req, context) {
-    if (!secret()) return json(503, { error: "The manager is not configured. Set ADMIN_PASSCODE in Netlify and redeploy." });
+    if (!secret()) return json(503, { error: "The manager is not configured. Set ADMIN_PASSCODE in your hosting provider and redeploy." });
     let body = {};
     try { body = JSON.parse((await req.text()) || "{}"); } catch { /* empty */ }
     const ip = context?.ip || req.headers.get("x-nf-client-connection-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown";
-    const key = `login-attempts/${Buffer.from(ip).toString("base64url")}`;
+    const key = `login-attempts/${createHmac("sha256", secret()).update(ip).digest("hex")}`;
     const now = Date.now();
     const s = store();
     const a = await s.get(key, { type: "json" }).catch(() => null);

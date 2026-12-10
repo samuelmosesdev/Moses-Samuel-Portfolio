@@ -7,17 +7,18 @@ Static site (HTML/CSS/JS) plus a private **Studio** for changing pictures and ti
 | Public site | `index.html`, `style.css`, `script.js` |
 | Default portfolio (used until the first Studio save) | `content/portfolio.json` |
 | Studio (private page) | `studio/` → `https://<your-domain>/studio/` |
-| Backend (Netlify Function) | `netlify/functions/api.mjs` |
-| Storage | Netlify Blobs |
+| API (Vercel / Netlify) | `api/[...path].mjs` / `netlify/functions/api.mjs` |
+| Storage (Vercel / Netlify) | Vercel Blob / Netlify Blobs |
 | Fonts | `assets/fonts/` — Syne (headings), Hanken Grotesk (body) |
 
 ## Deploy checklist
 
-1. In Netlify, create or select the site and note its Site ID. The `netlify.toml` config publishes the repository root and enables `netlify/functions`.
-2. In GitHub repository settings, add Actions secrets `NETLIFY_AUTH_TOKEN` (a Netlify personal access token) and `NETLIFY_SITE_ID` (the site API ID from Netlify site settings).
-3. Push to `main`, or manually run **Deploy to Netlify** under GitHub Actions. The workflow builds and publishes the production site.
-4. Set `ADMIN_PASSCODE` in Netlify site environment variables, with scope including Functions, then redeploy.
-5. Open `/studio/` and sign in. Studio edits go live when saved.
+1. Deploy the repository to Vercel. Vercel detects the API route in `api/`.
+2. In Vercel Storage, create and connect a Blob store to this project. Confirm `BLOB_READ_WRITE_TOKEN` is available to the Production deployment.
+3. Set `ADMIN_PASSCODE` in the Vercel project environment variables for Production, then redeploy.
+4. Open `/studio/` and sign in. Studio edits go live when saved.
+
+For Netlify, the existing `netlify.toml` and `netlify/functions/api.mjs` remain supported. Set `ADMIN_PASSCODE` in Netlify and deploy from the repository.
 
 ## Studio features
 
@@ -27,7 +28,7 @@ Static site (HTML/CSS/JS) plus a private **Studio** for changing pictures and ti
 - Discard unsaved changes or reset to the original portfolio.
 - Stay signed in for 8 hours; failed passcode attempts are rate-limited.
 
-The public site loads saved content from `/api/portfolio` and falls back to `content/portfolio.json` if no Studio edits exist. Images are resized in the browser and stored as WebP (JPEG fallback) in Netlify Blobs.
+The public site loads saved content from `/api/portfolio` and falls back to `content/portfolio.json` if no Studio edits exist. Images are resized in the browser and stored as WebP (JPEG fallback) in the platform's Blob storage.
 
 ## Local development
 
@@ -37,7 +38,7 @@ npm install
 npx netlify dev
 ```
 
-The Studio backend and persistent storage require Netlify Functions and Blobs. The public site can use the default portfolio content without Studio.
+The Studio API and persistent storage require Vercel Blob or Netlify Blobs. The public site can use the default portfolio content without Studio.
 
 ## Download
 
