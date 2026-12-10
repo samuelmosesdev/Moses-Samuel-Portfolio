@@ -1,10 +1,21 @@
 import { del, list, put } from "@vercel/blob";
 import { createHandler } from "../netlify/functions/api.mjs";
 
+const localLoginAttempts = new Map();
+
 function blobToken() {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) throw new Error("Connect a Vercel Blob store to enable the portfolio API.");
   return token;
+}
+
+function getLocalLoginAttempt(pathname) {
+  const attempt = localLoginAttempts.get(pathname);
+  if (attempt && Date.now() - attempt.started >= 10 * 60 * 1000) {
+    localLoginAttempts.delete(pathname);
+    return null;
+  }
+  return attempt || null;
 }
 
 async function findBlob(pathname) {
@@ -22,6 +33,10 @@ async function fetchBlob(pathname) {
 
 const store = {
   async get(pathname, { type } = {}) {
+    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+      if (pathname === "portfolio") return null;
+      if (pathname.startsWith("login-attempts/")) return getLocalLoginAttempt(pathname);
+    }
     const stored = await fetchBlob(pathname);
     if (!stored) return null;
     if (type === "json") return stored.response.json();
@@ -49,12 +64,23 @@ const store = {
   },
 
   async setJSON(pathname, value) {
+    if (!process.env.BLOB_READ_WRITE_TOKEN && pathname.startsWith("login-attempts/")) {
+      if (localLoginAttempts.size >= 1000 && !localLoginAttempts.has(pathname)) {
+        localLoginAttempts.delete(localLoginAttempts.keys().next().value);
+      }
+      localLoginAttempts.set(pathname, value);
+      return;
+    }
     await this.set(pathname, JSON.stringify(value), {
       metadata: { contentType: "application/json; charset=utf-8" },
     });
   },
 
   async delete(pathname) {
+    if (!process.env.BLOB_READ_WRITE_TOKEN && pathname.startsWith("login-attempts/")) {
+      localLoginAttempts.delete(pathname);
+      return;
+    }
     const blob = await findBlob(pathname);
     if (blob) await del(blob.url, { token: blobToken() });
   },
@@ -79,11 +105,14 @@ async function requestBody(req) {
 }
 
 export default async function handler(req, res) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  const endpoint = new URL(req.url, "https://localhost").pathname.split("/").filter(Boolean).at(-1);
+  const requiresBlob = (endpoint === "image" && ["GET", "POST"].includes(req.method))
+    || (["save", "reset"].includes(endpoint) && req.method === "POST");
+  if (requiresBlob && !process.env.BLOB_READ_WRITE_TOKEN) {
     res.statusCode = 503;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
-    res.end(JSON.stringify({ error: "Connect a Vercel Blob store to enable the portfolio API." }));
+    res.end(JSON.stringify({ error: "Connect a Vercel Blob store to save portfolio edits and uploaded images." }));
     return;
   }
 

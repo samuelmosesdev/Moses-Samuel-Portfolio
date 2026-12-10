@@ -14,8 +14,8 @@ Static site (HTML/CSS/JS) plus a private **Studio** for changing pictures and ti
 ## Deploy checklist
 
 1. Deploy the repository to Vercel. Vercel detects the API route in `api/`.
-2. In Vercel Storage, create and connect a Blob store to this project. Confirm `BLOB_READ_WRITE_TOKEN` is available to the Production deployment.
-3. Set `ADMIN_PASSCODE` in the Vercel project environment variables for Production, then redeploy.
+2. Set `ADMIN_PASSCODE` in the Vercel project environment variables for Production, then redeploy. Studio sign-in works with this setting.
+3. To save edits and upload images, create and connect a Vercel Blob store. Confirm `BLOB_READ_WRITE_TOKEN` is available to the Production deployment, then redeploy. Without Blob storage, the Studio uses the default portfolio but cannot persist edits.
 4. Open `/studio/` and sign in. Studio edits go live when saved.
 
 For Netlify, the existing `netlify.toml` and `netlify/functions/api.mjs` remain supported. Set `ADMIN_PASSCODE` in Netlify and deploy from the repository.
