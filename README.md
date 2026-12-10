@@ -13,9 +13,11 @@ Static site (HTML/CSS/JS) plus a private **Studio** for changing pictures and ti
 
 ## Deploy checklist
 
-1. Deploy this repository from GitHub through Netlify so it installs `@netlify/blobs` from `package.json`.
-2. Set `ADMIN_PASSCODE` in Netlify site environment variables, with scope including Functions, then redeploy.
-3. Open `/studio/` and sign in. Studio edits go live when saved.
+1. In Netlify, create or select the site and note its Site ID. The `netlify.toml` config publishes the repository root and enables `netlify/functions`.
+2. In GitHub repository settings, add Actions secrets `NETLIFY_AUTH_TOKEN` (a Netlify personal access token) and `NETLIFY_SITE_ID` (the site API ID from Netlify site settings).
+3. Push to `main`, or manually run **Deploy to Netlify** under GitHub Actions. The workflow builds and publishes the production site.
+4. Set `ADMIN_PASSCODE` in Netlify site environment variables, with scope including Functions, then redeploy.
+5. Open `/studio/` and sign in. Studio edits go live when saved.
 
 ## Studio features
 
